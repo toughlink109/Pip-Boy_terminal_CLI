@@ -85,7 +85,7 @@ winget --version
 **步骤 1**：以**管理员身份**打开 PowerShell，进入项目目录
 
 ```powershell
-cd C:\localProject\Pip-Boy_terminal_CLI
+cd C:\path\to\Pip-Boy_terminal_CLI
 ```
 
 **步骤 2**：运行安装脚本
@@ -119,7 +119,7 @@ pipboy
 **步骤 1：安装 Python CLI**
 
 ```powershell
-cd C:\localProject\Pip-Boy_terminal_CLI\cli
+cd C:\path\to\Pip-Boy_terminal_CLI\cli
 pip install -e .
 ```
 
@@ -142,7 +142,7 @@ pipboy --help
 notepad $PROFILE
 
 # 在文件末尾添加以下内容
-. "C:\localProject\Pip-Boy_terminal_CLI\prompt\pip-boy-prompt.ps1"
+. "C:\path\to\Pip-Boy_terminal_CLI\prompt\pip-boy-prompt.ps1"
 ```
 
 **步骤 4：安装字体（可选但推荐）**
@@ -159,7 +159,7 @@ winget install DEVCOM.JetBrainsMonoNerdFont
 winget install JanDeDobbeleer.OhMyPosh
 
 # 在 PowerShell 配置文件中添加
-oh-my-posh init pwsh --config "C:\localProject\Pip-Boy_terminal_CLI\prompt\oh-my-posh\pip-boy.omp.json" | Invoke-Expression
+oh-my-posh init pwsh --config "C:\path\to\Pip-Boy_terminal_CLI\prompt\oh-my-posh\pip-boy.omp.json" | Invoke-Expression
 ```
 
 ---
@@ -167,7 +167,7 @@ oh-my-posh init pwsh --config "C:\localProject\Pip-Boy_terminal_CLI\prompt\oh-my
 ## 卸载
 
 ```powershell
-cd C:\localProject\Pip-Boy_terminal_CLI
+cd C:\path\to\Pip-Boy_terminal_CLI
 .\uninstall.ps1
 ```
 
@@ -205,8 +205,8 @@ pipboy radio
 # 查看目录树
 pipboy map
 
-# 带深度的目录树（默认 2 层）
-pipboy map C:\Projects --depth 3
+# 查看指定目录的目录树
+pipboy map C:\Projects
 
 # 查看 git 提交记录（任务日志）
 pipboy quests
@@ -382,9 +382,9 @@ Pip-Boy 的主屏幕，显示系统核心指标的游戏化映射。
     "refresh_interval_seconds": 2,
     "theme": "green",
     "available_themes": {
-        "green": { "foreground": "#1AFF1A", "background": "#0D1F0D" },
-        "amber": { "foreground": "#FFB000", "background": "#1F0D00" },
-        "blue": { "foreground": "#00BFFF", "background": "#00101F" }
+        "green": { "name": "Pip-Boy Green", "foreground": "#1AFF1A", "background": "#0D1F0D" },
+        "amber": { "name": "Amber", "foreground": "#FFB000", "background": "#1F0D00" },
+        "blue": { "name": "Blue", "foreground": "#00BFFF", "background": "#00101F" }
     }
 }
 ```
@@ -411,6 +411,7 @@ Pip-Boy_terminal_CLI/
 ├── cli/                           # Python CLI 工具
 │   ├── pyproject.toml             # 包配置
 │   └── pipboy_cli/
+│       ├── __main__.py            # Python 模块入口
 │       ├── main.py                # CLI 入口 + 交互式仪表盘
 │       ├── theme.py               # Rich 主题配色
 │       ├── render.py              # UI 渲染组件
@@ -486,19 +487,19 @@ notepad $PROFILE
 pip list | findstr pipboy
 
 # 重新安装
-cd C:\localProject\Pip-Boy_terminal_CLI\cli
+cd C:\path\to\Pip-Boy_terminal_CLI\cli
 pip install -e .
 ```
 
-### 4. PowerShel l 提示符未生效
+### 4. PowerShell 提示符未生效
 
 ```powershell
 # 手动加载
-. "C:\localProject\Pip-Boy_terminal_CLI\prompt\pip-boy-prompt.ps1"
+. "C:\path\to\Pip-Boy_terminal_CLI\prompt\pip-boy-prompt.ps1"
 
 # 检查配置文件
 notepad $PROFILE
-# 确保包含：. "C:\localProject\Pip-Boy_terminal_CLI\prompt\pip-boy-prompt.ps1"
+# 确保包含：. "C:\path\to\Pip-Boy_terminal_CLI\prompt\pip-boy-prompt.ps1"
 ```
 
 ### 5. Oh-My-Posh 图标显示方框
