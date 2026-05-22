@@ -1,249 +1,251 @@
 # ⚡ Pip-Boy 3000 Terminal CLI
 
-> **Vault-Tec 出品** — "为未来做好准备"
+> **Brought to you by Vault-Tec** — "Prepared for the Future"
 
-将 Windows Terminal 打造成《辐射》(Fallout) 系列中的 Pip-Boy 3000 终端界面。绿色单色 CRT 风格，扫描线叠加，毛玻璃效果，以及完整的 Pip-Boy 交互仪表盘。
+Transform your Windows Terminal into a Pip-Boy 3000 interface from the *Fallout* series. Features a green monochrome CRT aesthetic, scanline overlays, glassmorphism effects, and a fully interactive Pip-Boy dashboard.
 
----
-
-## 目录
-
-- [功能概览](#功能概览)
-- [系统要求](#系统要求)
-- [快速部署](#快速部署)
-  - [方式一：一键安装（推荐）](#方式一一键安装推荐)
-  - [方式二：手动安装](#方式二手动安装)
-- [卸载](#卸载)
-- [使用说明](#使用说明)
-  - [命令行模式](#命令行模式)
-  - [交互式仪表盘](#交互式仪表盘)
-- [各模块详解](#各模块详解)
-  - [STATUS - 状态仪表盘](#status---状态仪表盘)
-  - [ITEMS - 文件浏览器](#items---文件浏览器)
-  - [DATA - 系统信息](#data---系统信息)
-  - [RADIO - 无线电扫描](#radio---无线电扫描)
-  - [MAP - 目录地图](#map---目录地图)
-  - [QUESTS - 任务日志](#quests---任务日志)
-- [自定义配置](#自定义配置)
-- [项目结构](#项目结构)
-- [故障排除](#故障排除)
+[English](README.md) | [中文](README.zh-CN.md)
 
 ---
 
-## 功能概览
+## Table of Contents
 
-| 功能 | 说明 |
-|------|------|
-| **Windows Terminal 主题** | 绿色单色配色方案、扫描线叠加、毛玻璃 CRT 效果 |
-| **PowerShell 提示符** | Pip-Boy 风格双行提示符（显示 vault ID、路径、时间） |
-| **Oh-My-Posh 主题** | 可选增强版，显示 git 分支、电池、执行时间等 |
-| **交互式仪表盘** | 6 个可切换屏幕，Tab 键切换，实时刷新 |
-| **系统状态映射** | CPU → HP，内存 → AP，磁盘 → RAD 等游戏化显示 |
+- [Features](#features)
+- [System Requirements](#system-requirements)
+- [Quick Start](#quick-start)
+  - [Option 1: One-Click Install (Recommended)](#option-1-one-click-install-recommended)
+  - [Option 2: Manual Installation](#option-2-manual-installation)
+- [Uninstallation](#uninstallation)
+- [Usage](#usage)
+  - [Command Line Mode](#command-line-mode)
+  - [Interactive Dashboard](#interactive-dashboard)
+- [Module Reference](#module-reference)
+  - [STATUS - Status Dashboard](#status---status-dashboard)
+  - [ITEMS - File Browser](#items---file-browser)
+  - [DATA - System Information](#data---system-information)
+  - [RADIO - Radio Scanner](#radio---radio-scanner)
+  - [MAP - Directory Map](#map---directory-map)
+  - [QUESTS - Quest Log](#quests---quest-log)
+- [Customization](#customization)
+- [Project Structure](#project-structure)
+- [Troubleshooting](#troubleshooting)
 
 ---
 
-## 系统要求
+## Features
 
-| 组件 | 要求 |
-|------|------|
-| **操作系统** | Windows 10 或 Windows 11 |
-| **终端** | Windows Terminal（[Microsoft Store](https://apps.microsoft.com/detail/9n0dx20hk701) 免费安装）|
-| **Python** | 3.10 或更高版本 |
-| **PowerShell** | PowerShell 5.1 或更高版本 |
-| **winget**（可选）| 用于自动安装字体和 Oh-My-Posh |
+| Feature | Description |
+|---------|-------------|
+| **Windows Terminal Theme** | Green monochrome color scheme, scanline overlay, glassmorphism CRT effects |
+| **PowerShell Prompt** | Pip-Boy style two-line prompt (displays vault ID, path, time) |
+| **Oh-My-Posh Theme** | Optional enhanced version with git branch, battery, execution time |
+| **Interactive Dashboard** | 6 switchable screens, Tab navigation, real-time refresh |
+| **Gamified System Stats** | CPU → HP, Memory → AP, Disk → RAD and more |
 
-### 依赖检查
+---
 
-打开 PowerShell，运行以下命令检查环境：
+## System Requirements
+
+| Component | Requirement |
+|-----------|-------------|
+| **OS** | Windows 10 or Windows 11 |
+| **Terminal** | Windows Terminal ([Microsoft Store](https://apps.microsoft.com/detail/9n0dx20hk701)) |
+| **Python** | 3.10 or higher |
+| **PowerShell** | PowerShell 5.1 or higher |
+| **winget** (optional) | For automatic font and Oh-My-Posh installation |
+
+### Environment Check
+
+Open PowerShell and run these commands to verify your setup:
 
 ```powershell
-# 检查 Python
+# Check Python
 python --version
 
-# 检查 Windows Terminal 安装路径
+# Check Windows Terminal installation path
 Test-Path "$env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json"
 
-# 检查 winget（可选）
+# Check winget (optional)
 winget --version
 ```
 
-所需 Python 包（安装脚本会自动处理）：
+Required Python packages (handled automatically by install script):
 
-| 包名 | 用途 |
-|------|------|
-| `rich` | 终端 UI 渲染（面板、表格、进度条） |
-| `typer` | CLI 命令框架 |
-| `psutil` | 系统信息采集（CPU、内存、磁盘） |
-| `prompt_toolkit` | 交互式 TUI 键盘事件处理 |
+| Package | Purpose |
+|---------|---------|
+| `rich` | Terminal UI rendering (panels, tables, progress bars) |
+| `typer` | CLI command framework |
+| `psutil` | System metrics collection (CPU, memory, disk) |
+| `prompt_toolkit` | Interactive TUI keyboard event handling |
 
 ---
 
-## 快速部署
+## Quick Start
 
-### 方式一：一键安装（推荐）
+### Option 1: One-Click Install (Recommended)
 
-**步骤 1**：以**管理员身份**打开 PowerShell，进入项目目录
+**Step 1**: Open PowerShell as **Administrator** and navigate to the project directory
 
 ```powershell
 cd C:\path\to\Pip-Boy_terminal_CLI
 ```
 
-**步骤 2**：运行安装脚本
+**Step 2**: Run the install script
 
 ```powershell
 .\install.ps1
 ```
 
-安装过程交互说明：
+Installation prompts explained:
 
 ```
-1. 安装 JetBrainsMono Nerd Font? (Y/n)
-   → 输入 Y 自动安装 Pip-Boy 最佳字体
+1. Install JetBrainsMono Nerd Font? (Y/n)
+   → Type Y to automatically install the optimal font for Pip-Boy
 
-2. 安装 Oh-My-Posh 增强提示符? (y/N)
-   → 输入 y 可选安装，提供 git/电池/时间等更多信息
+2. Install Oh-My-Posh enhanced prompt? (y/N)
+   → Type y to optionally install, provides git/battery/time info
 ```
 
-**步骤 3**：打开 Windows Terminal，从下拉菜单中选择 "**Pip-Boy 3000**" 配置文件
+**Step 3**: Open Windows Terminal and select "**Pip-Boy 3000**" from the dropdown menu
 
-**步骤 4**：运行 Pip-Boy 仪表盘
+**Step 4**: Launch the Pip-Boy dashboard
 
 ```powershell
 pipboy
 ```
 
-### 方式二：手动安装
+### Option 2: Manual Installation
 
-如果一键安装失败，按以下步骤手动配置。
+If the one-click install fails, follow these manual steps.
 
-**步骤 1：安装 Python CLI**
+**Step 1: Install Python CLI**
 
 ```powershell
 cd C:\path\to\Pip-Boy_terminal_CLI\cli
 pip install -e .
 ```
 
-验证安装：
+Verify installation:
 
 ```powershell
 pipboy --help
 ```
 
-**步骤 2：配置 Windows Terminal 配色方案**
+**Step 2: Configure Windows Terminal Color Scheme**
 
-打开 Windows Terminal 设置（`Ctrl + ,`），点击左下角"打开 JSON 文件"，在 `schemes` 数组中添加 `terminal/pip-boy-scheme.json` 的内容，在 `profiles.list` 中添加 `terminal/pip-boy-profile.json` 的内容。
+Open Windows Terminal settings (`Ctrl + ,`), click "Open JSON file" in the bottom left, add the contents of `terminal/pip-boy-scheme.json` to the `schemes` array, and add the contents of `terminal/pip-boy-profile.json` to the `profiles.list` array.
 
-> 注意：profile 中的 `__PROJECT_DIR__` 需替换为项目的实际绝对路径。
+> Note: Replace `__PROJECT_DIR__` in the profile with your actual absolute project path.
 
-**步骤 3：配置 PowerShell 提示符**
+**Step 3: Configure PowerShell Prompt**
 
 ```powershell
-# 编辑 PowerShell 配置文件
+# Edit PowerShell profile
 notepad $PROFILE
 
-# 在文件末尾添加以下内容
+# Add the following at the end of the file
 . "C:\path\to\Pip-Boy_terminal_CLI\prompt\pip-boy-prompt.ps1"
 ```
 
-**步骤 4：安装字体（可选但推荐）**
+**Step 4: Install Font (Optional but Recommended)**
 
 ```powershell
 winget install DEVCOM.JetBrainsMonoNerdFont
 ```
 
-在 Windows Terminal 设置中将字体设为 `JetBrainsMono Nerd Font`。
+Set the font to `JetBrainsMono Nerd Font` in Windows Terminal settings.
 
-**步骤 5：安装 Oh-My-Posh（可选）**
+**Step 5: Install Oh-My-Posh (Optional)**
 
 ```powershell
 winget install JanDeDobbeleer.OhMyPosh
 
-# 在 PowerShell 配置文件中添加
+# Add to PowerShell profile
 oh-my-posh init pwsh --config "C:\path\to\Pip-Boy_terminal_CLI\prompt\oh-my-posh\pip-boy.omp.json" | Invoke-Expression
 ```
 
 ---
 
-## 卸载
+## Uninstallation
 
 ```powershell
 cd C:\path\to\Pip-Boy_terminal_CLI
 .\uninstall.ps1
 ```
 
-卸载脚本会：
-- 从 PowerShell 配置文件中移除 Pip-Boy 提示符
-- 卸载 `pipboy` Python CLI 命令
-- 保留 Windows Terminal 设置不变（手动删除配置）
+The uninstall script will:
+- Remove Pip-Boy prompt from PowerShell profile
+- Uninstall the `pipboy` Python CLI command
+- Keep Windows Terminal settings unchanged (manual removal required)
 
-如需完全清理 Windows Terminal 设置，打开 Windows Terminal JSON 配置文件，手动删除 `"Pip-Boy Green"` 配色方案和 `"Pip-Boy 3000"` 配置文件。
+For complete cleanup of Windows Terminal settings, open the Windows Terminal JSON config file and manually delete the `"Pip-Boy Green"` color scheme and `"Pip-Boy 3000"` profile.
 
 ---
 
-## 使用说明
+## Usage
 
-### 命令行模式
+### Command Line Mode
 
-所有命令支持管道和脚本中使用。
+All commands support piping and scripting.
 
 ```powershell
-# 查看系统状态快照
+# View system status snapshot
 pipboy status
 
-# 浏览当前目录文件
+# Browse current directory files
 pipboy inv
 
-# 浏览指定目录
+# Browse specific directory
 pipboy inv C:\Projects
 
-# 查看系统信息
+# View system information
 pipboy data
 
-# 扫描 WiFi 信号
+# Scan WiFi signals
 pipboy radio
 
-# 查看目录树
+# View directory tree
 pipboy map
 
-# 查看指定目录的目录树
+# View directory tree for specific path
 pipboy map C:\Projects
 
-# 查看 git 提交记录（任务日志）
+# View git commit history (quest log)
 pipboy quests
 
-# 打印 Vault Boy ASCII 艺术字
+# Print Vault Boy ASCII art
 pipboy ascii
 
-# 查看帮助
+# View help
 pipboy --help
 ```
 
-### 交互式仪表盘
+### Interactive Dashboard
 
-直接运行 `pipboy` 进入全屏交互模式。
+Run `pipboy` directly to enter fullscreen interactive mode.
 
 ```powershell
 pipboy
 ```
 
-**键盘快捷键：**
+**Keyboard Shortcuts:**
 
-| 按键 | 功能 |
-|------|------|
-| `Tab` | 切换到下一个屏幕 |
-| `Shift + Tab` | 切换到上一个屏幕 |
-| `R` | 刷新数据 |
-| `Q` / `Esc` | 退出仪表盘 |
+| Key | Function |
+|-----|----------|
+| `Tab` | Switch to next screen |
+| `Shift + Tab` | Switch to previous screen |
+| `R` | Refresh data |
+| `Q` / `Esc` | Exit dashboard |
 
-**屏幕顺序：** STATUS → ITEMS → DATA → RADIO → MAP → QUESTS
+**Screen Order:** STATUS → ITEMS → DATA → RADIO → MAP → QUESTS
 
 ---
 
-## 各模块详解
+## Module Reference
 
-### STATUS - 状态仪表盘
+### STATUS - Status Dashboard
 
-Pip-Boy 的主屏幕，显示系统核心指标的游戏化映射。
+The main screen of the Pip-Boy, displaying gamified system core metrics.
 
 ```
 ┌────── VAULT-TEC PIP-BOY 3000 MK IV ──────┐
@@ -251,118 +253,118 @@ Pip-Boy 的主屏幕，显示系统核心指标的游戏化映射。
 │  AP  ▓▓▓▓▓▓▓▓··············  27/100      │
 │  RAD ▓▓▓▓▓▓▓▓▓▓▓···········  39/100      │
 ├──────────┬────────────────────────────────┤
-│ STATUS ◄ │ CONDITION: 肢体状况图          │
-│ ITEMS    │ STATUS EFFECTS: 状态效果       │
-│ DATA     │ VITALS: 等级/经验/瓶盖/运行时间 │
+│ STATUS ◄ │ CONDITION: Limb Status         │
+│ ITEMS    │ STATUS EFFECTS: Active Effects │
+│ DATA     │ VITALS: Level/XP/Caps/Uptime   │
 │ RADIO    │                                │
-│ MAP      │        (Vault Boy 在一旁)       │
+│ MAP      │        (Vault Boy stands by)   │
 │ QUESTS   │                                │
 └──────────┴────────────────────────────────┘
 ```
 
-**系统指标映射关系：**
+**System Metric Mappings:**
 
-| 系统指标 | Pip-Boy 属性 | 计算方式 | 说明 |
-|---------|-------------|---------|------|
-| CPU 使用率 | HP（生命值） | `(1 - cpu%) × 100` | CPU 越低越健康 |
-| 内存可用率 | AP（行动点） | `mem_avail% × 100` | 内存剩余越多行动力越强 |
-| 磁盘使用率 | RAD（辐射值） | `disk_used%` | 磁盘越满辐射越高 |
-| 运行时间 | XP / Level | 每 4 小时升 1 级 | 电脑运行越久等级越高 |
-| 电池（笔记本） | Fusion Core | 直接百分比 | 核心能源剩余 |
-| 进程数量 | Settlers | `len(pids)` | 居民人数 |
-| CPU 温度 | 核心温度 | 传感器读数 | 温度过高显示警告 |
+| System Metric | Pip-Boy Attribute | Calculation | Description |
+|--------------|-------------------|-------------|-------------|
+| CPU Usage | HP (Hit Points) | `(1 - cpu%) × 100` | Lower CPU = Healthier |
+| Memory Available | AP (Action Points) | `mem_avail% × 100` | More memory = More action |
+| Disk Usage | RAD (Radiation) | `disk_used%` | Fuller disk = Higher radiation |
+| Uptime | XP / Level | Level up every 4 hours | Longer runtime = Higher level |
+| Battery (Laptop) | Fusion Core | Direct percentage | Core energy remaining |
+| Process Count | Settlers | `len(pids)` | Number of residents |
+| CPU Temperature | Core Temp | Sensor reading | Warning if too high |
 
-**状态效果：**
+**Status Effects:**
 
-| 效果 | 触发条件 | 颜色 |
-|------|---------|------|
-| Well Rested | 运行时间 < 8 小时 | 绿色 |
-| Encumbered | 磁盘使用 > 80% | 橙色 |
-| Radiation Poisoning | 内存使用 > 90% | 红色 |
-| Overheating | CPU 温度 > 80°C | 红色 |
-| High CPU Load | CPU 使用 > 80% | 橙色 |
-
----
-
-### ITEMS - 文件浏览器
-
-以 Pip-Boy 物品栏风格浏览文件和目录。
-
-- **左侧面板**：目录列表（文件夹优先）
-- **右侧列**：
-  - `NAME` — 文件名
-  - `WT` — 文件大小（重量）
-  - `VAL` — 修改日期（价值）
-- **顶部**：ENCUMBRANCE 负重条（当前目录总大小）
-- **限制**：最多显示 50 条，超出显示 "... and N more items"
+| Effect | Trigger Condition | Color |
+|--------|-------------------|-------|
+| Well Rested | Uptime < 8 hours | Green |
+| Encumbered | Disk usage > 80% | Orange |
+| Radiation Poisoning | Memory usage > 90% | Red |
+| Overheating | CPU temp > 80°C | Red |
+| High CPU Load | CPU usage > 80% | Orange |
 
 ---
 
-### DATA - 系统信息
+### ITEMS - File Browser
 
-以"全息磁带"风格显示系统数据。
+Browse files and directories in Pip-Boy inventory style.
 
-**分栏信息：**
-
-| 面板 | 内容 |
-|------|------|
-| SYSTEM INFORMATION | 操作系统、主机名、平台、处理器、运行时间 |
-| ACTIVE PROCESSES | 按 CPU 使用率排序的前 10 个进程（PID、名称、CPU%、MEM%） |
-| MEMORY | 内存总量、已用、可用（GB） |
-| STORAGE | 磁盘总量、已用、剩余（GB） |
+- **Left Panel**: Directory listing (folders first)
+- **Right Columns**:
+  - `NAME` — Filename
+  - `WT` — File size (weight)
+  - `VAL` — Modified date (value)
+- **Top**: ENCUMBRANCE bar (total directory size)
+- **Limit**: Max 50 items, shows "... and N more items" if exceeded
 
 ---
 
-### RADIO - 无线电扫描
+### DATA - System Information
 
-将 WiFi 网络接口模拟为废土广播电台。
+Display system data in "holotape" style.
 
-**预设电台名称：**
+**Panel Information:**
+
+| Panel | Content |
+|-------|---------|
+| SYSTEM INFORMATION | OS, hostname, platform, processor, uptime |
+| ACTIVE PROCESSES | Top 10 processes by CPU usage (PID, name, CPU%, MEM%) |
+| MEMORY | Total, used, available (GB) |
+| STORAGE | Total, used, free (GB) |
+
+---
+
+### RADIO - Radio Scanner
+
+Simulate wasteland radio stations through WiFi network interfaces.
+
+**Preset Station Names:**
 - Galaxy News Radio
 - Enclave Radio
 - Radio Free Wasteland
 - Vault 101 Beacon
 - Mojave Music Radio
-- 以及更多...
+- And more...
 
-每条记录显示：电台名称、频率（MHz）、信号强度条形图。
-
----
-
-### MAP - 目录地图
-
-以"废土地图"风格显示目录树。
-
-- 根目录显示为 `[项目名]`
-- 子目录和文件以树形缩进排列
-- 文件显示大小（B/K/M）
-- 默认遍历深度为 2 层
-- 每个目录最多显示 15 个子目录和 15 个文件
+Each entry displays: Station name, Frequency (MHz), Signal strength bar chart.
 
 ---
 
-### QUESTS - 任务日志
+### MAP - Directory Map
 
-将 Git 提交记录或自定义任务显示为 Pip-Boy 任务。
+Display directory tree in "wasteland map" style.
 
-**数据来源（按优先级）：**
-1. 读取当前目录下的 `.pipboy-quests.json` 文件
-2. 如果在 Git 仓库中，显示最近的 5 条提交
-3. 以上都没有则显示创建指南
+- Root directory shown as `[ProjectName]`
+- Subdirectories and files in tree indentation
+- Files display size (B/K/M)
+- Default traversal depth of 2 levels
+- Max 15 subdirectories and 15 files per directory
 
-**`.pipboy-quests.json` 格式：**
+---
+
+### QUESTS - Quest Log
+
+Display Git commits or custom tasks as Pip-Boy quests.
+
+**Data Sources (by priority):**
+1. Read `.pipboy-quests.json` in current directory
+2. If in a Git repository, show last 5 commits
+3. If neither exists, show creation guide
+
+**`.pipboy-quests.json` Format:**
 
 ```json
 [
     {
-        "title": "完成项目文档",
-        "desc": "编写 README 和 API 文档",
+        "title": "Complete project documentation",
+        "desc": "Write README and API docs",
         "done": false,
         "reward": "500 XP"
     },
     {
-        "title": "修复登录 Bug",
-        "desc": "解决用户无法登录的问题",
+        "title": "Fix login bug",
+        "desc": "Resolve user login issues",
         "done": true,
         "reward": "1000 Caps"
     }
@@ -371,9 +373,9 @@ Pip-Boy 的主屏幕，显示系统核心指标的游戏化映射。
 
 ---
 
-## 自定义配置
+## Customization
 
-编辑 `config/pipboy-config.json`：
+Edit `config/pipboy-config.json`:
 
 ```json
 {
@@ -389,148 +391,149 @@ Pip-Boy 的主屏幕，显示系统核心指标的游戏化映射。
 }
 ```
 
-| 配置项 | 说明 | 默认值 |
-|--------|------|--------|
-| `vault_number` | 避难所编号 | 101 |
-| `player_name` | 玩家名称（自动读取系统用户名） | 自动 |
-| `refresh_interval_seconds` | 数据刷新间隔 | 2 |
-| `theme` | 当前主题 | green |
+| Setting | Description | Default |
+|---------|-------------|---------|
+| `vault_number` | Vault ID number | 101 |
+| `player_name` | Player name (auto-reads system username) | Auto |
+| `refresh_interval_seconds` | Data refresh interval | 2 |
+| `theme` | Current theme | green |
 
-主题支持切换颜色方案（`green`/`amber`/`blue`），目前需手动修改配置文件。
+Themes support color scheme switching (`green`/`amber`/`blue`), currently requires manual config file editing.
 
 ---
 
-## 项目结构
+## Project Structure
 
 ```
 Pip-Boy_terminal_CLI/
-├── install.ps1                    # 一键安装脚本
-├── uninstall.ps1                  # 卸载脚本
-├── README.md                      # 本文档
+├── install.ps1                    # One-click install script
+├── uninstall.ps1                  # Uninstall script
+├── README.md                      # This document
+├── README.zh-CN.md                # Chinese version
 │
-├── cli/                           # Python CLI 工具
-│   ├── pyproject.toml             # 包配置
+├── cli/                           # Python CLI tool
+│   ├── pyproject.toml             # Package config
 │   └── pipboy_cli/
-│       ├── __main__.py            # Python 模块入口
-│       ├── main.py                # CLI 入口 + 交互式仪表盘
-│       ├── theme.py               # Rich 主题配色
-│       ├── render.py              # UI 渲染组件
-│       ├── stats.py               # 系统统计采集
-│       ├── player.py              # 玩家状态
-│       ├── ascii_art.py           # ASCII 艺术字
-│       └── screens/               # 界面屏幕
-│           ├── status.py          # 状态仪表盘
-│           ├── inventory.py       # 文件浏览器
-│           ├── data.py            # 系统信息
-│           ├── radio.py           # 无线电
-│           ├── map.py             # 目录地图
-│           └── quests.py          # 任务日志
+│       ├── __main__.py            # Python module entry
+│       ├── main.py                # CLI entry + interactive dashboard
+│       ├── theme.py               # Rich theme colors
+│       ├── render.py              # UI rendering components
+│       ├── stats.py               # System metrics collection
+│       ├── player.py              # Player status
+│       ├── ascii_art.py           # ASCII art
+│       └── screens/               # Interface screens
+│           ├── status.py          # Status dashboard
+│           ├── inventory.py       # File browser
+│           ├── data.py            # System information
+│           ├── radio.py           # Radio scanner
+│           ├── map.py             # Directory map
+│           └── quests.py          # Quest log
 │
-├── terminal/                      # Windows Terminal 配置
-│   ├── pip-boy-scheme.json        # 配色方案
-│   ├── pip-boy-profile.json       # 配置文件
-│   └── merge-wt-settings.ps1      # 设置合并脚本
+├── terminal/                      # Windows Terminal config
+│   ├── pip-boy-scheme.json        # Color scheme
+│   ├── pip-boy-profile.json       # Profile config
+│   └── merge-wt-settings.ps1      # Settings merge script
 │
-├── prompt/                        # Shell 提示符
-│   ├── pip-boy-prompt.ps1         # PowerShell 函数
+├── prompt/                        # Shell prompt
+│   ├── pip-boy-prompt.ps1         # PowerShell functions
 │   └── oh-my-posh/
-│       └── pip-boy.omp.json       # Oh-My-Posh 主题
+│       └── pip-boy.omp.json       # Oh-My-Posh theme
 │
 ├── assets/
-│   └── pip-boy-scanlines.png      # CRT 扫描线叠加图
+│   └── pip-boy-scanlines.png      # CRT scanline overlay
 │
 ├── config/
-│   └── pipboy-config.json         # 用户配置
+│   └── pipboy-config.json         # User config
 │
 └── fonts/
-    └── README.md                  # 字体安装说明
+    └── README.md                  # Font installation guide
 ```
 
 ---
 
-## 故障排除
+## Troubleshooting
 
-### 1. 运行 pipboy 出现 GBK 编码错误
+### 1. GBK Encoding Error when running pipboy
 
 ```
 UnicodeEncodeError: 'gbk' codec can't encode character
 ```
 
-**原因**：Windows 控制台默认 GBK 编码无法渲染 Unicode 字符。
+**Cause**: Windows console default GBK encoding cannot render Unicode characters.
 
-**解决**：
+**Solution**:
 
 ```powershell
-# 临时：设置控制台为 UTF-8
+# Temporary: Set console to UTF-8
 $env:PYTHONIOENCODING='utf-8'
 pipboy status
 
-# 永久：在 PowerShell 配置文件中添加
+# Permanent: Add to PowerShell profile
 notepad $PROFILE
-# 添加行：$env:PYTHONIOENCODING='utf-8'
+# Add line: $env:PYTHONIOENCODING='utf-8'
 ```
 
-### 2. Windows Terminal 配色未生效
+### 2. Windows Terminal Color Scheme Not Applied
 
-**原因**：安装脚本可能缺少写入权限。
+**Cause**: Install script may lack write permissions.
 
-**解决**：
-1. 以管理员身份运行安装脚本
-2. 或手动编辑 Windows Terminal 设置文件：
-    - 打开 Windows Terminal → `Ctrl + ,` → 左下角"打开 JSON 文件"
-    - 手动将 `terminal/pip-boy-scheme.json` 添加到 `schemes` 数组
+**Solution**:
+1. Run install script as Administrator
+2. Or manually edit Windows Terminal settings file:
+    - Open Windows Terminal → `Ctrl + ,` → "Open JSON file" in bottom left
+    - Manually add contents of `terminal/pip-boy-scheme.json` to `schemes` array
 
-### 3. `pipboy` 命令未找到
+### 3. `pipboy` Command Not Found
 
 ```powershell
-# 检查是否已安装
+# Check if installed
 pip list | findstr pipboy
 
-# 重新安装
+# Reinstall
 cd C:\path\to\Pip-Boy_terminal_CLI\cli
 pip install -e .
 ```
 
-### 4. PowerShell 提示符未生效
+### 4. PowerShell Prompt Not Applied
 
 ```powershell
-# 手动加载
+# Manual load
 . "C:\path\to\Pip-Boy_terminal_CLI\prompt\pip-boy-prompt.ps1"
 
-# 检查配置文件
+# Check profile
 notepad $PROFILE
-# 确保包含：. "C:\path\to\Pip-Boy_terminal_CLI\prompt\pip-boy-prompt.ps1"
+# Ensure it contains: . "C:\path\to\Pip-Boy_terminal_CLI\prompt\pip-boy-prompt.ps1"
 ```
 
-### 5. Oh-My-Posh 图标显示方框
+### 5. Oh-My-Posh Icons Show as Boxes
 
-**原因**：未安装 Nerd Font。
+**Cause**: Nerd Font not installed.
 
-**解决**：
+**Solution**:
 
 ```powershell
 winget install DEVCOM.JetBrainsMonoNerdFont
 ```
 
-然后在 Windows Terminal 设置中将字体设为 `JetBrainsMono Nerd Font`。
+Then set font to `JetBrainsMono Nerd Font` in Windows Terminal settings.
 
-### 6. 交互模式启动失败
+### 6. Interactive Mode Fails to Start
 
 ```powershell
-# 确保 prompt_toolkit 已安装
+# Ensure prompt_toolkit is installed
 pip install prompt_toolkit
 ```
 
-### 7. 扫描线 PNG 不显示
+### 7. Scanline PNG Not Displaying
 
-**原因**：Windows Terminal 配置中的路径不正确。
+**Cause**: Incorrect path in Windows Terminal config.
 
-**解决**：检查 `terminal/pip-boy-profile.json` 中的 `backgroundImage` 路径是否指向正确的 `assets/pip-boy-scanlines.png` 文件路径。
+**Solution**: Check `backgroundImage` path in `terminal/pip-boy-profile.json` points to the correct `assets/pip-boy-scanlines.png` file.
 
 ---
 
-## 许可
+## License
 
-本项目为 Vault-Tec 官方授权终端模拟器。
+This project is an officially licensed Vault-Tec terminal emulator.
 
-> _"为未来做好准备" — Vault-Tec Corporation_
+> _"Prepared for the Future" — Vault-Tec Corporation_
