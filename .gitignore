@@ -48,5 +48,6 @@ backups/
 
 # 忽略所有 .md 文件
 *.md
-# 但不忽略 README.md
+# 但不忽略 README 文件（包括多语言版本）
 !README.md
+!README.zh-CN.md
