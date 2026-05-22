@@ -1,0 +1,21 @@
+{
+    "name": "Pip-Boy 3000",
+    "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+    "colorScheme": "Pip-Boy Green",
+    "font": {
+        "face": "JetBrainsMono Nerd Font",
+        "size": 13
+    },
+    "opacity": 90,
+    "useAcrylic": true,
+    "acrylicOpacity": 0.85,
+    "backgroundImage": "__PROJECT_DIR__\\assets\\pip-boy-scanlines.png",
+    "backgroundImageOpacity": 0.15,
+    "backgroundImageStretchMode": "uniformToFill",
+    "cursorShape": "vintage",
+    "padding": "8, 8, 8, 8",
+    "tabTitle": "Pip-Boy 3000",
+    "environment": {
+        "PIPBOY_THEME": "1"
+    }
+}

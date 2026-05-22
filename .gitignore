@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+*.egg
+
+# Django
+*.log
+local_settings.py
+staticfiles/
+media/
+
+# Data
+backend/data/files/*
+backend/data/chroma/*
+backend/data/*.sqlite3
+!backend/data/files/.gitkeep
+!backend/data/chroma/.gitkeep
+
+# Environment
+.env
+.env.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
+
+# Node
+node_modules/
+frontend/dist/
+
+# Backups
+backups/
+.claude/
+
+# 忽略所有 .md 文件
+*.md
+# 但不忽略 README.md
+!README.md

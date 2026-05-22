@@ -1,0 +1,23 @@
+{
+    "name": "Pip-Boy Green",
+    "background": "#0D1F0D",
+    "foreground": "#1AFF1A",
+    "cursorColor": "#1AFF1A",
+    "selectionBackground": "#1AFF1A44",
+    "black": "#051205",
+    "red": "#0D5E0D",
+    "green": "#1AFF1A",
+    "yellow": "#22CC22",
+    "blue": "#0F8F0F",
+    "purple": "#15AA15",
+    "cyan": "#19DD19",
+    "white": "#1DFF1D",
+    "brightBlack": "#0A280A",
+    "brightRed": "#14B814",
+    "brightGreen": "#1AFF1A",
+    "brightYellow": "#2EE62E",
+    "brightBlue": "#13CC13",
+    "brightPurple": "#1BF01B",
+    "brightCyan": "#18E018",
+    "brightWhite": "#20FF20"
+}

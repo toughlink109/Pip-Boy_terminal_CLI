@@ -1,0 +1,11 @@
+{
+    "vault_number": 101,
+    "player_name": "Vault Dweller",
+    "refresh_interval_seconds": 2,
+    "theme": "green",
+    "available_themes": {
+        "green": { "name": "Pip-Boy Green", "foreground": "#1AFF1A", "background": "#0D1F0D" },
+        "amber": { "name": "Amber", "foreground": "#FFB000", "background": "#1F0D00" },
+        "blue": { "name": "Blue", "foreground": "#00BFFF", "background": "#00101F" }
+    }
+}

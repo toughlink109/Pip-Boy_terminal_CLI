@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pipboy-cli"
+version = "1.0.0"
+description = "Pip-Boy 3000 Terminal Interface - Vault-Tec Edition"
+requires-python = ">=3.10"
+dependencies = [
+    "rich",
+    "typer",
+    "psutil",
+    "prompt_toolkit",
+]
+
+[project.scripts]
+pipboy = "pipboy_cli.main:app"
+
+[tool.setuptools.packages.find]
+include = ["pipboy_cli*"]
